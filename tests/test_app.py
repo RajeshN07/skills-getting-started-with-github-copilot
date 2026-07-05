@@ -22,6 +22,18 @@ def reset_activities():
     )
 
 
+def test_signup_updates_activity_participants_immediately():
+    reset_activities()
+    activity_name = "Chess Club"
+    email = "student@mergington.edu"
+
+    response = client.post(f"/activities/{quote(activity_name)}/signup?email={quote(email, safe='')}")
+
+    assert response.status_code == 200
+    assert email in activities[activity_name]["participants"]
+    assert client.get("/activities").json()[activity_name]["participants"][-1] == email
+
+
 def test_unregister_participant_from_activity():
     reset_activities()
     activity_name = "Chess Club"
